@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holidae | Contact Us</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Holi<span>dae</span></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="package.html">Travel Packages</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="contact-main">
+        <section class="contact-section">
+            <div class="contact-info">
+                <h1>Get In Touch</h1>
+                <p>Have questions about a package? Our team is here to help you plan the perfect Holidae.</p>
+                <ul class="contact-details">
+                    <li><strong>Email:</strong> info@holidae.com</li>
+                    <li><strong>Phone:</strong> +971 50 000 0000</li>
+                    <li><strong>Location:</strong> Academic Centre RAK, UAE</li>
+                </ul>
+                
+                <!-- Added a placeholder for a map to show layout skills -->
+                <div class="map-placeholder">
+                    <p>Find us at Bath Spa University RAK</p>
+                </div>
+            </div>
+
+            <div class="contact-form-container">
+                <!-- Added the 'onsubmit' trigger here -->
+                <form id="contactForm" onsubmit="handleContact(event)">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" required placeholder="Enter your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" required placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Your Inquiry</label>
+                        <textarea id="message" rows="5" required placeholder="Tell us which package you like..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+                
+                <!-- This will show up after the user clicks send -->
+                <div id="formFeedback" class="hidden">
+                    <h3>Thank you, <span id="userName"></span>!</h3>
+                    <p>Your message has been sent successfully. Our travel experts will contact you shortly.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Syed Mohammad Raza | Bath Spa University RAK</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

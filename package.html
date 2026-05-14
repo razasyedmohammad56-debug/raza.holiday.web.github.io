@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holidae | Travel Packages</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Floating Booking Counter -->
+    <div id="cart-counter">
+        Bookings: <span id="count">0</span>
+    </div>
+
+    <header>
+        <nav>
+            <div class="logo">Holi<span>dae</span></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="package.html">Travel Packages</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="package-header">
+            <h1>Our Exclusive Packages</h1>
+            <p>Curated experiences for the modern explorer.</p>
+            
+            <!-- Search Bar -->
+            <input type="text" id="myInput" onkeyup="filterPackages()" placeholder="Where do you want to go?">
+
+            <!-- UNIQUE: Category Tabs -->
+            <div class="filter-tabs">
+                <button class="tab-btn active" onclick="filterByRegion('all', this)">All Destinations</button>
+                <button class="tab-btn" onclick="filterByRegion('Europe', this)">Europe</button>
+                <button class="tab-btn" onclick="filterByRegion('Asia', this)">Asia</button>
+                <button class="tab-btn" onclick="filterByRegion('Middle East', this)">Middle East</button>
+            </div>
+        </section>
+
+        <section class="package-container">
+            <div class="package-grid" id="packageGrid">
+                
+                <!-- Package 1: Venice -->
+                <div class="package-card" data-region="Europe">
+                    <div class="p-badge">Best Seller</div>
+                    <button class="wish-icon" onclick="this.classList.toggle('active')">❤</button>
+                     <!-- Using the file name exactly as it appears in my sidebar -->
+                     <img src="venice.jpg.jpg" alt="Venice Gateway">
+                    <div class="p-info">
+                        <h3 class="package-name">Venice Getaway</h3>
+                        <p>5 Days / 4 Nights</p>
+                        <span class="price">AED 1,300 per person</span>
+                        <div class="calc-box">
+                            <label>Travelers:</label>
+                            <input type="number" id="people-1" value="1" min="1" onchange="calculateTotal(1300, '1')">
+                            <p>Total: AED <span id="total-1">1300</span></p>
+                        </div>
+                        <button class="book-btn" onclick="addToBookings()">Book Now</button>
+                    </div>
+                </div>
+
+                 <!-- Package 2: Yosemite -->
+                <div class="package-card" data-region="Americas">
+                    <button class="wish-icon" onclick="this.classList.toggle('active')">❤</button>
+                     <!-- Using the file name exactly as it appears in my sidebar -->
+                     <img src="yosemite.jpg" alt="National Park Yosemite">
+                    <div class="p-info">
+                        <h3 class="package-name">Nature's Haven</h3>
+                        <p>7 Days / 6 Nights</p>
+                        <span class="price">AED 2,400 per person</span>
+                        <div class="calc-box">
+                            <label>Travelers:</label>
+                            <input type="number" id="people-2" value="1" min="1" onchange="calculateTotal(2400, '2')">
+                            <p>Total: AED <span id="total-2">2400</span></p>
+                        </div>
+                        <button class="book-btn" onclick="addToBookings()">Book Now</button>
+                    </div>
+                </div>
+
+                <!-- Package 3: Bali -->
+                <div class="package-card" data-region="Asia">
+                    <button class="wish-icon" onclick="this.classList.toggle('active')">❤</button>
+                     <!-- Using the file name exactly as it appears in my sidebar -->
+                     <img src="bali.jpg" alt="Bali">
+                    <div class="p-info">
+                        <h3 class="package-name">Bali Serenity</h3>
+                        <p>10 Days / 9 Nights</p>
+                        <span class="price">AED 3,150 per person</span>
+                        <div class="calc-box">
+                            <label>Travelers:</label>
+                            <input type="number" id="people-3" value="1" min="1" onchange="calculateTotal(3150, '3')">
+                            <p>Total: AED <span id="total-3">3150</span></p>
+                        </div>
+                        <button class="book-btn" onclick="addToBookings()">Book Now</button>
+                    </div>
+                </div>
+
+                <!-- Package 4: Dubai -->
+                <div class="package-card" data-region="Middle East">
+                    <div class="p-badge">Premium</div>
+                    <button class="wish-icon" onclick="this.classList.toggle('active')">❤</button>
+                     <!-- Using the file name exactly as it appears in my sidebar -->
+                    <img src="dubai.jpg" alt="Dubai Downtown">
+                    <div class="p-info">
+                        <h3 class="package-name">Dubai Luxury</h3>
+                        <p>4 Days / 3 Nights</p>
+                        <span class="price">AED 2,600 per person</span>
+                        <div class="calc-box">
+                            <label>Travelers:</label>
+                            <input type="number" id="people-4" value="1" min="1" onchange="calculateTotal(2600, '4')">
+                            <p>Total: AED <span id="total-4">2600</span></p>
+                        </div>
+                        <button class="book-btn" onclick="addToBookings()">Book Now</button>
+                    </div>
+                </div>
+
+                <!-- Package 5: Tokyo -->
+                <div class="package-card" data-region="Asia">
+                    <div class="p-badge">Trending</div>
+                    <button class="wish-icon" onclick="this.classList.toggle('active')">❤</button>
+                     <!-- Using the file name exactly as it appears in my sidebar -->
+                    <img src="tokyo.jpg" alt="Tokyo">
+                    <div class="p-info">
+                        <h3 class="package-name">Tokyo Neon Lights</h3>
+                        <p>6 Days / 5 Nights</p>
+                        <span class="price">AED 4,200 per person</span>
+                        <div class="calc-box">
+                            <label>Travelers:</label>
+                            <input type="number" id="people-5" value="1" min="1" onchange="calculateTotal(4200, '5')">
+                            <p>Total: AED <span id="total-5">4200</span></p>
+                        </div>
+                        <button class="book-btn" onclick="addToBookings()">Book Now</button>
+                    </div>
+                </div>
+
+                <!-- Package 6: Santorini -->
+                <div class="package-card" data-region="Europe">
+                    <button class="wish-icon" onclick="this.classList.toggle('active')">❤</button>
+                     <!-- Using the file name exactly as it appears in my sidebar -->
+                      <img src="santorini.jpg" alt="Santorini Blue">
+                    <div class="p-info">
+                        <h3 class="package-name">Santorini Blue</h3>
+                        <p>5 Days / 4 Nights</p>
+                        <span class="price">AED 3,800 per person</span>
+                        <div class="calc-box">
+                            <label>Travelers:</label>
+                            <input type="number" id="people-6" value="1" min="1" onchange="calculateTotal(3800, '6')">
+                            <p>Total: AED <span id="total-6">3800</span></p>
+                        </div>
+                        <button class="book-btn" onclick="addToBookings()">Book Now</button>
+                    </div>
+                </div>
+
+                <!-- Package 7: Swiss Alps -->
+                <div class="package-card" data-region="Europe">
+                    <div class="p-badge">Adventure</div>
+                    <button class="wish-icon" onclick="this.classList.toggle('active')">❤</button>
+                     <!-- Using the file name exactly as it appears in my sidebar -->
+                     <img src="swissalps.jpg" alt="Swiss Alps">
+                    <div class="p-info">
+                        <h3 class="package-name">Swiss Alps Trek</h3>
+                        <p>8 Days / 7 Nights</p>
+                        <span class="price">AED 4,100 per person</span>
+                        <div class="calc-box">
+                            <label>Travelers:</label>
+                            <input type="number" id="people-7" value="1" min="1" onchange="calculateTotal(5100, '7')">
+                            <p>Total: AED <span id="total-7">4100</span></p>
+                        </div>
+                        <button class="book-btn" onclick="addToBookings()">Book Now</button>
+                    </div>
+                </div>
+
+                <!-- Package 8: Murree -->
+<div class="package-card" data-region="Pakistan">
+    <button class="wish-icon" onclick="this.classList.toggle('active')">❤</button>
+     <!-- Using the file name exactly as it appears in my sidebar -->
+       <img src="murree.jpg" alt="Murree Pakistan">
+    <div class="p-info">
+        <h3 class="package-name">Murree Retreat</h3>
+        <p>4 Days / 3 Nights</p>
+        <span class="price">AED 2,100 per person</span>
+        <div class="calc-box">
+            <label>Travelers:</label>
+            <input type="number" id="people-8" value="1" min="1" onchange="calculateTotal(2100, '8')">
+            <p>Total: AED <span id="total-8">2100</span></p>
+        </div>
+        <button class="book-btn" onclick="addToBookings()">Book Now</button>
+    </div>
+</div>
+
+                <!-- Package 9: Phuket -->
+                <div class="package-card" data-region="Asia">
+                    <button class="wish-icon" onclick="this.classList.toggle('active')">❤</button>
+                    <!-- Using the file name exactly as it appears in my sidebar -->
+                     <img src="phuketthailand.jpg" alt="Phuket Thailand">
+                    <div class="p-info">
+                        <h3 class="package-name">Phuket Shores</h3>
+                        <p>7 Days / 6 Nights</p>
+                        <span class="price">AED 1,900 per person</span>
+                        <div class="calc-box">
+                            <label>Travelers:</label>
+                            <input type="number" id="people-9" value="1" min="1" onchange="calculateTotal(1900, '9')">
+                            <p>Total: AED <span id="total-9">1900</span></p>
+                        </div>
+                        <button class="book-btn" onclick="addToBookings()">Book Now</button>
+                    </div>
+                </div>
+
+               <!-- Package 10: Abu Dhabi -->
+<div class="package-card" data-region="Middle East">
+    <div class="p-badge">New</div>
+    <button class="wish-icon" onclick="this.classList.toggle('active')">❤</button>
+     <!-- Using the file name exactly as it appears in my sidebar -->
+       <img src="louvereabudhabi.jpg" alt="Louvere Abu Dhabi">
+    <div class="p-info">
+        <h3 class="package-name">Louvre Abu Dhabi</h3>
+        <p>3 Days / 2 Nights</p>
+        <span class="price">AED 1,500 per person</span>
+        <div class="calc-box">
+            <label>Travelers:</label>
+            <input type="number" id="people-10" value="1" min="1" onchange="calculateTotal(1500, '10')">
+            <p>Total: AED <span id="total-10">1500</span></p>
+        </div>
+        <button class="book-btn" onclick="addToBookings()">Book Now</button>
+    </div>
+</div>
+
+
+
+      <!-- Package 11: Skardu Valley -->
+<div class="package-card" data-region="Asia">
+    <div class="p-badge">Must Visit</div>
+    <button class="wish-icon" onclick="this.classList.toggle('active')">❤</button>
+    <div class="img-container">
+        <!-- Using the file name exactly as it appears in my sidebar -->
+       <img src="skardu.jpg" alt="Skardu Pakistan">
+    </div>
+    <div class="p-info">
+        <h3 class="package-name">Skardu Valley</h3>
+        <p>6 Days / 5 Nights</p>
+        <span class="price">AED 2,800 per person</span>
+        <div class="calc-box">
+            <label>Travelers:</label>
+            <input type="number" id="people-11" value="1" min="1" onchange="calculateTotal(2800, '11')">
+            <p>Total: AED <span id="total-11">2800</span></p>
+        </div>
+        <button class="book-btn" onclick="addToBookings()">Book Now</button>
+    </div>
+</div>
+
+<!-- Package 12: Paris -->
+<div class="package-card" data-region="Europe">
+    <div class="p-badge">Romantic</div>
+    <button class="wish-icon" onclick="this.classList.toggle('active')">❤</button>
+     <!-- Using the file name exactly as it appears in my sidebar -->
+       <img src="paris.jpg" alt="Paris Eiffel Tower">
+    <div class="p-info">
+        <h3 class="package-name">Paris</h3>
+        <p>5 Days / 4 Nights</p>
+        <span class="price">AED 5,500 per person</span>
+        <div class="calc-box">
+            <label>Travelers:</label>
+            <input type="number" id="people-12" value="1" min="1" onchange="calculateTotal(5500, '12')">
+            <p>Total: AED <span id="total-12">5500</span></p>
+        </div>
+        <button class="book-btn" onclick="addToBookings()">Book Now</button>
+    </div>
+</div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Syed Mohammad Raza | Bath Spa University RAK</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

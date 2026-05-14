@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Holidae | Escape the Ordinary</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header>
+    <nav id="glass-nav">
+        <div class="logo">
+            The Holi<span>dae</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="package.html">Travel Packages</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <!-- integrated Booking Counter -->
+            <li class="nav-booking">Bookings: <span id="booking-count">0</span></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <!-- HERO SECTION -->
+    <section class="hero-split">
+        <div class="hero-text-content">
+            <h1 class="fade-in">
+                Find Your Next <br>
+                <span>Adventure</span>
+            </h1>
+            <p>
+                Explore our hand-picked destinations designed for the modern traveler.
+                Experience luxury and nature combined.
+            </p>
+            <div class="hero-btns">
+                <a href="package.html" class="cta-primary">View Packages</a>
+                <a href="contact.html" class="cta-secondary">Contact Us</a>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="main-img-wrapper">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200" alt="Tropical Beach" class="hero-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- ENHANCED SEARCH & FILTER SECTION -->
+    <section class="search-container reveal">
+        <div class="search-wrapper">
+            <input type="text" id="myInput" onkeyup="myFunction()" placeholder="Search destinations...">
+            
+            <select id="regionFilter" onchange="filterRegion()">
+                <option value="all">All Regions</option>
+                <option value="Asia">Asia</option>
+                <option value="Europe">Europe</option>
+                <option value="Middle East">Middle East</option>
+            </select>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services-mini reveal">
+        <div class="service-item">
+            <div class="service-icon">✈️</div>
+            <h4>Best Prices</h4>
+        </div>
+        <div class="service-item">
+            <div class="service-icon">🏨</div>
+            <h4>Luxury Stays</h4>
+        </div>
+        <div class="service-item">
+            <div class="service-icon">🌍</div>
+            <h4>Global Reach</h4>
+        </div>
+    </section>
+
+    <!-- TRENDING PACKAGES -->
+    <section class="featured-packages reveal" id="featured">
+        <h2 class="section-title">Trending This Month</h2>
+
+        <div class="package-grid">
+
+            <!-- CARD 1: EUROPE -->
+            <div class="package-card" data-region="Europe">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?auto=format&fit=crop&w=400" alt="Venice">
+                </div>
+                <div class="p-info">
+                    <h3 class="package-name">European Summer</h3>
+                    <div class="package-tags">
+                        <span>✈️ Flight</span>
+                        <span>🏨 5-Star</span>
+                    </div>
+                    <p>Starting from AED 3,800</p>
+                    <a href="package.html" class="book-btn">Check Availability</a>
+                </div>
+            </div>
+
+            <!-- CARD 2: ASIA -->
+            <div class="package-card" data-region="Asia">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400" alt="Nature">
+                </div>
+                <div class="p-info">
+                    <h3 class="package-name">Nature Retreat</h3>
+                    <div class="package-tags">
+                        <span>🌲 Eco</span>
+                        <span>🍴 All Meals</span>
+                    </div>
+                    <p>Starting from AED 2,300</p>
+                    <a href="package.html" class="book-btn">Check Availability</a>
+                </div>
+            </div>
+
+            <!-- CARD 3: MIDDLE EAST -->
+            <div class="package-card" data-region="Middle East">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=400" alt="Dubai">
+                </div>
+                <div class="p-info">
+                    <h3 class="package-name">Dubai Luxury</h3>
+                    <div class="package-tags">
+                        <span>🚗 Safari</span>
+                        <span>💎 Premium</span>
+                    </div>
+                    <p>Starting from AED 4,500</p>
+                    <a href="package.html" class="book-btn">Check Availability</a>
+                </div>
+            </div>
+
+            <!-- CARD 4: ASIA (SKARDU) -->
+            <div class="package-card" data-region="Asia">
+                <div class="img-container">
+                    <img src="skardu.jpg" alt="Skardu Pakistan">
+                </div>
+                <div class="p-info">
+                    <h3 class="package-name">Skardu Heights</h3>
+                    <div class="package-tags">
+                        <span>🏔️ Trekking</span>
+                        <span>🏨 Resort</span>
+                    </div>
+                    <p>Starting from AED 2,800</p>
+                    <a href="package.html" class="book-btn">Check Availability</a>
+                </div>
+            </div>
+
+            <!-- CARD 5: ASIA (BALI) -->
+            <div class="package-card" data-region="Asia">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?auto=format&fit=crop&w=400" alt="Bali">
+                </div>
+                <div class="p-info">
+                    <h3 class="package-name">Bali Escape</h3>
+                    <div class="package-tags">
+                        <span>🧘 Zen</span>
+                        <span>🏊 Pool</span>
+                    </div>
+                    <p>Starting from AED 2,900</p>
+                    <a href="package.html" class="book-btn">Check Availability</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- WHY US -->
+    <section class="why-us reveal">
+        <h2 class="section-title">Why Choose Holidae?</h2>
+        <div class="why-grid">
+            <div class="why-card">
+                <h3>Affordable Prices</h3>
+                <p>Premium experiences without premium pricing.</p>
+            </div>
+            <div class="why-card">
+                <h3>Trusted Guides</h3>
+                <p>Professional travel support for every journey.</p>
+            </div>
+            <div class="why-card">
+                <h3>24/7 Assistance</h3>
+                <p>Our team is always ready to help anytime.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIDEO -->
+    <section class="rich-media reveal">
+        <h2 class="section-title">Experience Holidae</h2>
+        <div class="video-wrapper">
+            <video controls width="100%" poster="https://images.unsplash.com/photo-1436491865332-7a61a109c0f3?auto=format&fit=crop&w=800">
+                <source src="https://cdn.pixabay.com/video/2020/03/18/33871-398473585_large.mp4" type="video/mp4">
+            </video>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials reveal">
+        <h2 class="section-title">Traveler Reviews</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <h4>Sarah Ali</h4>
+                <p>⭐⭐⭐⭐⭐</p>
+                <p>"Amazing booking experience and beautiful destinations."</p>
+            </div>
+            <div class="testimonial-card">
+                <h4>Jaffer Idris</h4>
+                <p>⭐⭐⭐⭐⭐</p>
+                <p>"Professional service and affordable packages."</p>
+            </div>
+            <div class="testimonial-card">
+                <h4>Pranav Sjt</h4>
+                <p>⭐⭐⭐⭐⭐</p>
+                <p>"One of the best travel experiences I have had."</p>
+            </div>
+            <div class="testimonial-card">
+                <h4>Ben Stokes</h4>
+                <p>⭐⭐⭐⭐⭐</p>
+                <p>"Best Platform to book your holidays!."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats reveal">
+        <div class="stat-box"><h2>18K+</h2><p>Happy Travelers</p></div>
+        <div class="stat-box"><h2>35+</h2><p>Destinations</p></div>
+        <div class="stat-box"><h2>91%</h2><p>Customer Satisfaction</p></div>
+        <div class="stat-box"><h2>24/7</h2><p>Support</p></div>
+    </section>
+</main>
+
+<footer>
+    <h2>The Holidae</h2>
+    <p>Luxury travel experiences designed for modern explorers.</p>
+    <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="package.html">Packages</a>
+        <a href="contact.html">Contact</a>
+    </div>
+    <p class="copyright">
+        © 2026 Syed Mohammad Raza | Bath Spa University RAK
+    </p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
